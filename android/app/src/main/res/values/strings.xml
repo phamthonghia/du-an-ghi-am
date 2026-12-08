@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Ghi Am &amp; Dem Lan May</string>
+    <string name="title_activity_main">Ghi Am &amp; Dem Lan May</string>
+    <string name="package_name">com.example.duanghiam</string>
+    <string name="custom_url_scheme">com.example.duanghiam</string>
+</resources>
