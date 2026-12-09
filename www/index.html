@@ -871,13 +871,15 @@
           const bandPct = Math.min(300, Math.round((avgNorm / 0.45) * 100 * boostMul));
           const minBandPct = bandThreshRange ? (Number(bandThreshRange.value) || 0) : 0;
 
+          const matched = bandPct >= minBandPct;
           if (freqBandEnergyText) {
-            freqBandEnergyText.textContent = `${bandPct}% (ngưỡng ${minBandPct}%)`;
+            freqBandEnergyText.textContent = matched
+              ? `${bandPct}% ≥ ${minBandPct}% (Đạt)`
+              : `${bandPct}% < ${minBandPct}% (Chờ)`;
           }
 
-          // Nếu năng lượng dải chọn chưa đạt ngưỡng tối thiểu của dải đó thì trả về 0 để không đếm sai dải
-          if (bandPct < minBandPct) return 0;
-          return bandPct;
+          // Chỉ kích hoạt đếm khi năng lượng dải tần máy may đạt ngưỡng tối thiểu đã chỉnh
+          return matched ? bandPct : 0;
         } catch (_) {
           return null;
         }
