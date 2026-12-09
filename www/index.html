@@ -1826,6 +1826,9 @@
       }
 
       btnRecord.addEventListener('click', startRecording);
+   btnRecord.onclick = () => {
+     if (typeof startRecording === 'function') startRecording();
+   };
       btnPause.addEventListener('click', pauseOrResumeRecording);
       btnStop.addEventListener('click', stopRecording);
 
