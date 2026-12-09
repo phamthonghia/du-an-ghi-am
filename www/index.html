@@ -1658,7 +1658,10 @@
 
       // --- Bắt đầu, tạm dừng, dừng ghi âm ---
       async function startRecording() {
-        if (state !== 'idle') return;
+        if (state !== 'idle') {
+        if (typeof showNotice === 'function') showNotice('Đang bận', 'Trạng thái hiện tại: ' + state + '. Hãy bấm Dừng để bắt đầu lượt ghi mới.');
+        return;
+      }
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           showNotice('Trình duyệt không hỗ trợ ghi âm', 'Vui lòng dùng trình duyệt hiện đại qua HTTPS hoặc localhost.');
           return;
