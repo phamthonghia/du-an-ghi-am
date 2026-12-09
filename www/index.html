@@ -1769,7 +1769,7 @@
             'Không thể truy cập micro',
             err && err.name === 'NotAllowedError'
               ? 'Bạn đã từ chối quyền Micro. Hãy cấp quyền Micro trên trình duyệt và thử lại.'
-              : 'Kiểm tra kết nối micro hoặc mở trang ở tab trình duyệt riêng.'
+              : ('Lỗi ghi âm: ' + ((err && (err.name || err.message)) ? `${err.name || 'Error'}: ${err.message || err}` : String(err)))
           );
         }
       }
