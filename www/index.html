@@ -284,6 +284,18 @@
               class="range-slider w-full"
             />
           </div>
+              <div>
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <label for="boostRange" class="font-medium text-slate-300">Khuếch đại mức âm (để chỉnh ngưỡng kích hoạt)</label>
+                  <span id="boostLabel" class="font-mono font-semibold text-amber-300">100%</span>
+                </div>
+                <input id="boostRange" type="range" min="100" max="300" step="10" value="100" class="w-full accent-amber-400 cursor-pointer" />
+                <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-0.5">
+                  <span>100% (Gốc)</span>
+                  <span>200%</span>
+                  <span>300% (To mới dễ vượt ngưỡng)</span>
+                </div>
+              </div>
         </div>
       </div>
 
@@ -904,6 +916,23 @@
         renderLiveMarkers();
       });
 
+      const boostRange = document.getElementById('boostRange');
+      const boostLabel = document.getElementById('boostLabel');
+      let boostPct = 100;
+      const getBoostFactor = () => (Number(boostRange ? boostRange.value : boostPct) || 100) / 100;
+
+      if (boostRange) {
+        boostRange.addEventListener('input', () => {
+          boostPct = Math.max(100, Math.min(300, Number(boostRange.value) || 100));
+          boostRange.value = String(boostPct);
+          if (boostLabel) boostLabel.textContent = `${boostPct}%`;
+          if (state === 'idle') drawIdleWave();
+          if (typeof sampleEnvelope !== 'undefined' && sampleEnvelope.length > 0) {
+            drawSampleWave(typeof lastSampleMarkers !== 'undefined' ? lastSampleMarkers : []);
+          }
+        });
+      }
+
       thresholdRange.addEventListener('input', () => {
         thresholdPct = Number(thresholdRange.value);
         thresholdLabel.textContent = `${thresholdPct}%`;
@@ -1104,7 +1133,7 @@
               count++;
             }
             const rms = count > 0 ? Math.sqrt(sq / count) : 0;
-            const pct = Math.max(0, Math.min(100, Math.round((rms / 0.35) * 100)));
+            const pct = Math.max(0, Math.min(100, Math.round((rms / 0.35) * 100 * getBoostFactor())));
             env.push(pct);
             sumPct += pct;
             if (pct > maxPct) maxPct = pct;
@@ -1414,7 +1443,7 @@
           sumSq += norm * norm;
         }
         const rms = Math.sqrt(sumSq / timeArr.length);
-        const pct = Math.min(100, Math.round((rms / 0.16) * 100));
+        const pct = Math.min(100, Math.round((rms / 0.16) * 100 * getBoostFactor()));
         setLevelUI(pct);
 
         if (state === 'recording') {
@@ -1665,7 +1694,7 @@
               const n = (buf[i] - 128) / 128;
               sq += n * n;
             }
-            const pct = Math.min(100, Math.round((Math.sqrt(sq / buf.length) / 0.35) * 100));
+            const pct = Math.min(100, Math.round((Math.sqrt(sq / buf.length) / 0.35) * 100 * getBoostFactor()));
             samples.push(pct);
             await new Promise((r) => setTimeout(r, 80));
           }
