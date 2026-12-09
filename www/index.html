@@ -676,8 +676,8 @@
       }
 
       function setLevelUI(pct) {
-        const clamped = Math.max(0, Math.min(100, Math.round(pct)));
-        levelBar.style.width = `${clamped}%`;
+        const clamped = Math.max(0, Math.min(300, Math.round(pct)));
+        levelBar./* bar cap 100% */ style.width = `${clamped}%`;
         levelText.textContent = `${clamped}%`;
       }
 
@@ -1133,7 +1133,7 @@
               count++;
             }
             const rms = count > 0 ? Math.sqrt(sq / count) : 0;
-            const pct = Math.max(0, Math.min(100, Math.round((rms / 0.35) * 100 * getBoostFactor())));
+            const pct = Math.max(0, Math.min(300, Math.round((rms / 0.35) * 100 * getBoostFactor())));
             env.push(pct);
             sumPct += pct;
             if (pct > maxPct) maxPct = pct;
